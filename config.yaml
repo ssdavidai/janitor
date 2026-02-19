@@ -1,0 +1,42 @@
+vault:
+  path: "C:/Users/Stream/downloads/vaults/vaults/alfredsvault"
+  ignore_dirs: ["_templates", "_bases", "_docs", ".obsidian", "view"]
+  ignore_files: [".gitkeep"]
+
+agent:
+  backend: "claude"
+  claude:
+    command: "claude"
+    args: ["-p"]
+    timeout: 600
+    allowed_tools: ["Read", "Write", "Edit", "Glob", "Grep", "Bash"]
+  zo:
+    url: "https://api.zo.computer/zo/ask"
+    headers:
+      Authorization: "Bearer ${ZO_API_KEY}"
+    request_body_template:
+      message: "{prompt}"
+    response_content_path: "response.content"
+    timeout: 600
+  openclaw:
+    command: "openclaw"
+    args: []
+    workspace_mount: ""
+    timeout: 600
+
+sweep:
+  interval_seconds: 3600
+  deep_sweep_interval_hours: 24
+  structural_only: false
+  stub_body_threshold_chars: 50
+  orphan_exempt_dirs: ["dashboard", "view"]
+  max_files_per_agent_call: 30
+  fix_log_in_vault: true
+
+state:
+  path: "./data/state.json"
+  max_sweep_history: 20
+
+logging:
+  level: "INFO"
+  file: "./data/janitor.log"
